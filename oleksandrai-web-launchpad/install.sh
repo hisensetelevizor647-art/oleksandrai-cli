@@ -62,7 +62,7 @@ for alias in oleksandr olek OleksandrAi; do
 done
 
 echo
-echo "Installed OleksandrAi CLI (v1.8.0)."
+echo "Installed OleksandrAi CLI (v1.8.1)."
 echo "Set your API keys locally inside CLI:"
 echo "  /apikey set openrouter <YOUR_KEY>"
 echo "  /apikey set gemini <YOUR_KEY>"

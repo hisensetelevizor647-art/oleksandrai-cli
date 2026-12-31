@@ -10,7 +10,7 @@ import { createHash, randomUUID } from 'crypto'
 
 const execAsync = promisify(exec)
 
-const CLI_VERSION = '1.8.0'
+const CLI_VERSION = '1.8.1'
 const UPDATE_CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000
 const APP_DIR = path.join(os.homedir(), '.oleksandrai-cli')
 const CONFIG_PATH = path.join(APP_DIR, 'config.json')

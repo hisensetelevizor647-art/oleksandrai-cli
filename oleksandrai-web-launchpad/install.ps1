@@ -62,7 +62,7 @@ foreach ($cmd in $commands) {
 }
 
 Write-Host ""
-Write-Host "Installed OleksandrAi CLI (v1.8.0)."
+Write-Host "Installed OleksandrAi CLI (v1.8.1)."
 Write-Host "Set your API keys locally inside CLI:"
 Write-Host "  /apikey set openrouter <YOUR_KEY>"
 Write-Host "  /apikey set gemini <YOUR_KEY>"
