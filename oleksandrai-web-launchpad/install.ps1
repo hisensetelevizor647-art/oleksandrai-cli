@@ -33,6 +33,11 @@ if (-not $Downloaded) {
   Invoke-WebRequest -Uri "https://oleksandraicli.netlify.app/releases/oleksandrai-cli.js" -OutFile $CliFile -UseBasicParsing
 }
 
+$PkgJson = Join-Path $InstallDir "package.json"
+if (-not (Test-Path $PkgJson)) {
+  '{"type":"module"}' | Set-Content -Path $PkgJson -NoNewline
+}
+
 $EnvFile = Join-Path $InstallDir ".env"
 if (-not (Test-Path $EnvFile)) {
 @"
@@ -62,7 +67,7 @@ foreach ($cmd in $commands) {
 }
 
 Write-Host ""
-Write-Host "Installed OleksandrAi CLI (v1.8.1)."
+Write-Host "Installed OleksandrAi CLI (v1.8.2)."
 Write-Host "Set your API keys locally inside CLI:"
 Write-Host "  /apikey set openrouter <YOUR_KEY>"
 Write-Host "  /apikey set gemini <YOUR_KEY>"

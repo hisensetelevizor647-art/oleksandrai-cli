@@ -33,6 +33,11 @@ fi
 
 chmod +x "${CLI_FILE}"
 
+PKG_JSON="${INSTALL_DIR}/package.json"
+if [[ ! -f "${PKG_JSON}" ]]; then
+  echo '{"type":"module"}' > "${PKG_JSON}"
+fi
+
 ENV_FILE="${INSTALL_DIR}/.env"
 if [[ ! -f "${ENV_FILE}" ]]; then
   cat > "${ENV_FILE}" <<EOF
@@ -62,7 +67,7 @@ for alias in oleksandr olek OleksandrAi; do
 done
 
 echo
-echo "Installed OleksandrAi CLI (v1.8.1)."
+echo "Installed OleksandrAi CLI (v1.8.2)."
 echo "Set your API keys locally inside CLI:"
 echo "  /apikey set openrouter <YOUR_KEY>"
 echo "  /apikey set gemini <YOUR_KEY>"
