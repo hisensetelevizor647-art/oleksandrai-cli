@@ -1,0 +1,17 @@
+{
+  "name": "oleksandrai-cli",
+  "version": "1.8.0",
+  "private": false,
+  "type": "module",
+  "bin": {
+    "oleksandrai": "./cli.js",
+    "oleksandr": "./cli.js",
+    "olek": "./cli.js",
+    "OleksandrAi": "./cli.js"
+  },
+  "scripts": {
+    "start": "node cli.js",
+    "once": "node cli.js --once \"Say hello from OleksandrAi CLI\"",
+    "launchpad": "node -e \"import('http').then(h => { const fs = import('fs'); ... })\""
+  }
+}

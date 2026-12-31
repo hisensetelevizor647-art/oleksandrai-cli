@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OleksandrAi CLI Login</title>
+  <meta name="description" content="OleksandrAi CLI login page" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" type="image/png" href="/Gemini_Generated_Image_27sf3e27sf3e27sf-removebg-preview.png" />
+  <link rel="shortcut icon" type="image/png" href="/Gemini_Generated_Image_27sf3e27sf3e27sf-removebg-preview.png" />
+  <link rel="apple-touch-icon" href="/Gemini_Generated_Image_27sf3e27sf3e27sf-removebg-preview.png" />
+  <meta property="og:image" content="/Gemini_Generated_Image_27sf3e27sf3e27sf-removebg-preview.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <img
+      class="minimal-logo"
+      src="/Gemini_Generated_Image_27sf3e27sf3e27sf-removebg-preview.png"
+      alt="OleksandrAi logo"
+    />
+    <h1>OleksandrAi Login</h1>
+    <p class="hint">Sign in with Google or Email to continue in CLI.</p>
+    <button id="oa-open-login" class="login-open-btn" type="button">Open Login</button>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-analytics-compat.js"></script>
+  <script src="/auth.js"></script>
+  <script>
+    (function () {
+      const open = () => {
+        if (window.Auth && typeof window.Auth.showModal === 'function') {
+          window.Auth.showModal();
+        }
+      };
+      document.getElementById('oa-open-login')?.addEventListener('click', open);
+      window.addEventListener('load', () => setTimeout(open, 150));
+    })();
+  </script>
+</body>
+</html>
