@@ -1846,18 +1846,16 @@ async function executeChatModel({
         maxTokensOverride
       })
     } catch {
-      // Fallback 2: Groq if OpenRouter fails
-      const groqKey =
-        config.userApiKeys?.groq ||
-        env.GROQ_API_KEY ||
-        DEFAULT_BUNDLED_GROQ_API_KEY
+      // Fallback 2: alternate OpenRouter 4.0 model
       return callOpenRouterOrGroq({
-        endpoint: env.GROQ_CHAT_ENDPOINT || 'https://api.groq.com/openai/v1/chat/completions',
-        apiKey: groqKey,
+        endpoint,
+        apiKey: openRouterKey,
         preset: {
-          model: 'llama-3.3-70b-versatile',
-          temperature: 0.7,
-          maxTokens: 4096
+          ...preset,
+          model:
+            preset.model === 'prime-intellect/intellect-4:free'
+              ? 'recursive/flint-v1.1:free'
+              : 'prime-intellect/intellect-4:free'
         },
         prompt,
         systemPrompt,
@@ -2187,8 +2185,8 @@ async function main() {
     }
     if (text === '/models') {
       console.log(`1. ${MODEL_PRESETS.ultra.label} (Gemini 3.7 Flash + Thinking + Agent)${current === 'ultra' ? ' [active]' : ''}`)
-      console.log(`2. ${MODEL_PRESETS.pro.label} (OpenRouter Cohere North Mini Code)${current === 'pro' ? ' [active]' : ''}`)
-      console.log(`3. ${MODEL_PRESETS.fast.label} (OpenRouter Liquid LFM 2.5)${current === 'fast' ? ' [active]' : ''}`)
+      console.log(`2. ${MODEL_PRESETS.pro.label} (OpenRouter recursive/flint-v1.1:free)${current === 'pro' ? ' [active]' : ''}`)
+      console.log(`3. ${MODEL_PRESETS.fast.label} (OpenRouter prime-intellect/intellect-4:free)${current === 'fast' ? ' [active]' : ''}`)
       reprompt()
       return
     }
